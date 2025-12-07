@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Grange";
+  src: url("/fonts/grange-medium-extended.otf") format("opentype");
+}
+@font-face {
+  font-family: "proxima-nova";
+  src: url("/fonts/proxima-nova-regular.ttf") format("truetype");
+  font-weight: 500;
+}
+* {
+  box-sizing: border-box;
+}
+text {
+  font-size: 20px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+li {
+  list-style: none;
+}
+a,
+button {
+  cursor: pointer;
+  font-size: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  font-family: "proxima-nova";
+  font-size: 16px;
+}
+
+h1 {
+  font-family: "Grange";
+  font-size: 40px;
+}
+h2 {
+  font-family: "Grange";
+}
+h3 {
+  font-family: "Grange";
+}
+@media (width < 800px) {
+  h1 {
+    font-size: 26px;
   }
 }
+.main-page {
+  background: url("/assets/main.png") no-repeat center / cover;
+  width: 100%;
+  height: 50vh;
+}
+.bg-mask {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.main-page-elements {
+  max-width: 583px;
+  color: white;
+}
+.main-page-elements h1 {
+  margin-bottom: 16px;
+  font-family: Grange;
+  font-weight: 600;
+  line-height: 110.00000000000001%;
+  text-align: center;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.main-page-elements p {
+  max-width: 327px;
+  margin: 0 auto;
+}
+
+.main-page-button {
+  background: rgba(195, 237, 255, 1);
+  border: none;
+  padding: 14px 40px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-style: medium;
+  margin-top: 24px;
+  display: inline-block;
+  color: black;
+}
+
+.quiz-buttons button {
+  border: 1px solid rgba(91, 193, 237, 1);
+  min-width: 189px;
+  height: 44px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 20px;
+}
+
+.results-text {
+  background: url("/assets/results.png") no-repeat center / cover;
+  width: 100%;
+  height: 60vh;
+}
+
+.results-text-mask {
+  background: rgba(0, 0, 0, 0.55);
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
